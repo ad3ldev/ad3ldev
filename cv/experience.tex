@@ -17,11 +17,19 @@
     {Jan. 2026 - Present} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
-        \item {Built a type-safe TypeScript ORM and Kysely dialect for IBM DB2 for i, adopted by 75 data-access repositories (112 tests). Supports SQL and in-memory query execution with matching NULL semantics, while handling IBM i quirks including library routing, missing \texttt{RETURNING}, and statement-size limits.}
-        \item {Cut page load times from $\sim$30 s to $\sim$2 s with a Redis-backed repository cache featuring row- and column-level invalidation, making correctness-critical reads safe to cache while ensuring committed writes succeed independently of Redis availability.}
-        \item {Led a 6-engineer team (2 senior, 4 junior) delivering multiple internal products for a major Canadian logistics company in 7 months, personally authoring 2,400+ of 4,700+ commits ($\sim$51\%) while establishing engineering standards and mentoring junior developers.}
-        \item {Led a 5-engineer audit of a legacy IBM DB2 system, identifying corruption and inconsistencies across a 20.2M-row denormalized dataset and designing a BCNF schema projected to reduce storage requirements by $\sim$53$\times$.}
-        \item {Architected a Turborepo monorepo (4 apps, 6 shared packages) with unified CI and automated semantic versioning (90+ releases). Built a shared React component library (100+ components, Storybook, accessibility checks) adopted across 68+ routes.}
+        \item {Led a 6-engineer team (2 senior, 4 junior) delivering multiple internal products for a major Canadian logistics company in 7 months, personally authoring 2,400+ of 4,700+ commits ($\sim$51\%) while setting architecture, code standards, and review practices and mentoring junior developers.}
+        \item {Directed a 3-engineer team to architect an end-to-end logistics modernization pipeline: a paperless probill workflow with ISAAC tablet integration and digital signatures, an automated pricing engine on the Microsoft Dynamics 365 API, and a real-time fleet dashboard processing 45+ telemetry parameters.}
+        \item {Led a 5-engineer audit of a legacy IBM DB2 system, identifying corruption and inconsistencies across a 20.2M-row denormalized dataset and designing a BCNF schema projected to reduce storage requirements by $\sim$53$\times$ while eliminating referential integrity anomalies.}
+        \item {Built a custom TypeScript ORM for IBM DB2 for i powering 75 repositories, with a typed query language (comparison, set, null, and pattern operators; nested AND/OR/NOT; column projection; cursor pagination) whose return types follow its arguments, executable both as SQL and in memory against cached rows with identical three-valued NULL semantics enforced at compile time.}
+        \item {Engineered a custom DB2 for i query compiler and Kysely dialect (driver, connection, introspector, migrator) with 30+ AST visitor overrides that route tables to the correct IBM i library, emulate \texttt{RETURNING}, reject unsupported constructs before execution, and split statements exceeding the 7,000-variable and 2 MB limits (112 dialect tests).}
+        \item {Cut page load times from $\sim$30 s to $\sim$2 s and reduced load on a legacy DB2 database with a Redis-backed cached repository layer that applies filtering, projection, and pagination in memory, deduplicates concurrent identical reads and writes, and pages by keyset with opaque bidirectional cursors.}
+        \item {Made correctness-critical reads, such as the invoice release gate, safe to cache with a declarative, schema-typed dependency registry that automatically patches, evicts, or invalidates dependents at row and column level on every write.}
+        \item {Kept requests serving through Redis outages with best-effort caching that never fails a committed write, per-field TTLs set by data ownership, cold-or-complete snapshots, and generation guards against stale write deduplication.}
+        \item {Architected a Turborepo monorepo (4 apps, 6 shared packages, 158K+ lines of TypeScript) unifying database access, server utilities, types, i18n, and UI under one CI pipeline, with automated semantic versioning and changelogs across 11 workspaces (90+ releases, 480+ tags).}
+        \item {Designed a type-safe schema layer for 95 tables (34 legacy AS/400, 61 modern) with 1,000+ JSDoc-documented types and 102 versioned migrations, delivering end-to-end type safety from DB2 to the frontend.}
+        \item {Eliminated encoding and data-shape errors on writes to legacy AS/400 tables by centralizing DB2 string sanitization and type mapping in one shared layer.}
+        \item {Standardized bulk-write patterns across the data layer, backed by a 1,700+ test suite run against the real DB2 database without mocks.}
+        \item {Built and published a React component library of 100+ components and hooks with Storybook documentation and accessibility checks, later folded into the monorepo (38 releases), and adopted by every frontend across 68+ routes.}
         \item {Engineered a bidirectional integration between Libredesk and Microsoft Teams, enabling developers to resolve support tickets without leaving Teams through synchronized messages, files, channel/thread mapping, and slash commands; implemented signed webhooks, persistent retry queues, and Playwright E2E tests.}
         \item {Deployed self-hosted Infisical as the company-wide secrets management platform for local development, CI, and production, eliminating secrets from repositories and developer machines; also deployed self-hosted Libredesk with isolated support inboxes per environment.}
       \end{cvitems}
@@ -30,8 +38,8 @@
 %---------------------------------------------------------
   \cventry
     {Software Engineer} % Job title
-    {} % Organisation
-    {} % Location
+    {e-SKY Solutions} % Organisation
+    {Quebec, Canada (Remote)} % Location
     {May 2024 - Dec. 2025} % Date(s)
     {
       \begin{cvitems} % Description(s) of tasks/responsibilities
@@ -77,29 +85,29 @@
 
 %-------------------------------------------------------------------------------
     
-    % \cventry
-    % {Web Developer} % Job title
-    % {The Sparks Foundation} % Organisation
-    % {Singapore} % Location
-    % {Jul. 2022 - Aug. 2022} % Date(s)
-    % {
-    %   \begin{cvitems} % Description(s) of tasks/responsibilities
-    %     \item {Developed full-stack banking app with Svelte + Supabase, ensuring 100\% transaction integrity.}
-    %     \item {Built donation platform with RazorPay API, enabling real-time payments \& reporting.}
-    %   \end{cvitems}
-    % }
+    \cventry
+    {Web Developer} % Job title
+    {The Sparks Foundation} % Organisation
+    {Singapore} % Location
+    {Jul. 2022 - Aug. 2022} % Date(s)
+    {
+      \begin{cvitems} % Description(s) of tasks/responsibilities
+        \item {Developed full-stack banking app with Svelte + Supabase, ensuring 100\% transaction integrity.}
+        \item {Built donation platform with RazorPay API, enabling real-time payments \& reporting.}
+      \end{cvitems}
+    }
 %-------------------------------------------------------------------------------
 
-    % \cventry
-    % {Winter Trainee} % Job title
-    % {Information Technology Institute (ITI)} % Organisation
-    % {Alexandria, Egypt} % Location
-    % {Feb. 2022 - Feb. 2022} % Date(s)
-    % {
-    %   \begin{cvitems} % Description(s) of tasks/responsibilities
-    %     \item {Built iOS apps in Swift + UIKit, applying MVC principles and native UI design.}
-    %   \end{cvitems}
-    % }
+    \cventry
+    {Winter Trainee} % Job title
+    {Information Technology Institute (ITI)} % Organisation
+    {Alexandria, Egypt} % Location
+    {Feb. 2022 - Feb. 2022} % Date(s)
+    {
+      \begin{cvitems} % Description(s) of tasks/responsibilities
+        \item {Built iOS apps in Swift + UIKit, applying MVC principles and native UI design.}
+      \end{cvitems}
+    }
     
    
 %-------------------------------------------------------------------------------
